@@ -1,0 +1,44 @@
+body {
+    margin: 0px;
+    background-color: rgb(253, 252, 175);
+}
+
+h1 {
+    padding-top: 30px;
+    padding-bottom: 70px;
+}
+
+.layout {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.board {
+    background-color: lightpink;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 400px;
+    height: 400px;
+}
+
+.ruutu {
+    display: flex;
+}
+
+#ruutu3, #ruutu6, #ruutu9 {
+    border-left: solid;
+}
+
+#ruutu2, #ruutu5, #ruutu8 {
+    border-left: solid;
+}
+
+#ruutu1, #ruutu2, #ruutu3 {
+    border-bottom: solid;
+}
+
+#ruutu4, #ruutu5, #ruutu6 {
+    border-bottom: solid;
+}
