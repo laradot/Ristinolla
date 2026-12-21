@@ -25,6 +25,13 @@ h1 {
 
 .ruutu {
     display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.ruutu:hover {
+    background-color: rgb(177, 177, 244);
 }
 
 #ruutu3, #ruutu6, #ruutu9 {
