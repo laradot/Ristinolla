@@ -38,6 +38,32 @@ h2 {
     background-color: rgb(177, 177, 244);
 }
 
+.modal-overlay {
+    display: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-overlay.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.content {
+    background-color: deeppink;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    height: 200px;
+}
+
 #ruutu3, #ruutu6, #ruutu9 {
     border-left: 1px solid;
 }

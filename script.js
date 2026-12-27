@@ -1,7 +1,6 @@
 const board = document.getElementById('board');
 const squares = document.getElementsByClassName('ruutu');
 const turn = document.getElementById('vuoro');
-const button = document.getElementById('playAgain');
 const players = ['X', 'O'];
 let currentPlayer = players[0];
 
@@ -38,11 +37,25 @@ function checkWin(currentPlayer) {
     for (let combination of winning_combinations) {
         const [a, b, c] = [combination[0], combination[1], combination[2]];
         if (squares[a].textContent === currentPlayer && squares[b].textContent === currentPlayer && squares[c].textContent === currentPlayer) {
+            playAgain(currentPlayer);
             console.log('Winner');
         }
     }
 }
 
-function playAgain() {
-    
+
+function playAgain(currentPlayer) {
+
+    const button = document.getElementById('playAgain');
+    const modal = document.getElementById('GameOverModal');
+    const winner = document.getElementById('winner')
+
+    winner.textContent = `Voittaja on ${currentPlayer}`;
+
+    modal.classList.add('show');
+
+    button.addEventListener("click", () => {
+        location.reload();
+        modal.classList.remove('show');
+    })
 }
