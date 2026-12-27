@@ -8,6 +8,11 @@ h1 {
     padding-bottom: 70px;
 }
 
+h2 {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
 .layout {
     display: flex;
     flex-direction: column;
@@ -27,7 +32,6 @@ h1 {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 5px;
 }
 
 .ruutu:hover {
@@ -35,17 +39,17 @@ h1 {
 }
 
 #ruutu3, #ruutu6, #ruutu9 {
-    border-left: solid;
+    border-left: 1px solid;
 }
 
 #ruutu2, #ruutu5, #ruutu8 {
-    border-left: solid;
+    border-left: 1px solid;
 }
 
 #ruutu1, #ruutu2, #ruutu3 {
-    border-bottom: solid;
+    border-bottom: 1px solid;
 }
 
 #ruutu4, #ruutu5, #ruutu6 {
-    border-bottom: solid;
+    border-bottom: 1px solid;
 }
