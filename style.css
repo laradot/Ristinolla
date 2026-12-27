@@ -55,12 +55,13 @@ h2 {
 }
 
 .content {
-    background-color: deeppink;
+    background-color: rgb(255, 85, 173);
+    border-radius: 20px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    width: 100px;
+    width: 300px;
     height: 200px;
 }
 

@@ -1,6 +1,9 @@
 const board = document.getElementById('board');
 const squares = document.getElementsByClassName('ruutu');
 const turn = document.getElementById('vuoro');
+const button = document.getElementById('playAgain');
+const modal = document.getElementById('GameOverModal');
+const winner = document.getElementById('winner')
 const players = ['X', 'O'];
 let currentPlayer = players[0];
 
@@ -21,8 +24,13 @@ for(let i = 0; i < squares.length; i++) {
             return
         };
         squares[i].textContent = currentPlayer;
-        if (checkWin(currentPlayer)) {
-            console.log('Winner');
+        if (checkWin()) {
+            winner.textContent = `Voittaja on ${currentPlayer}!`;
+            playAgain();
+        } 
+        if (checkDraw()) {
+            winner.textContent = `Peli päättyi tasapeliin!`;
+            playAgain();
         }
         currentPlayer = (currentPlayer === players[0]) ? players[1] : players[0];
         if (currentPlayer === players[1]) {
@@ -33,24 +41,25 @@ for(let i = 0; i < squares.length; i++) {
     });
 };
 
-function checkWin(currentPlayer) {
+function checkWin() {
     for (let combination of winning_combinations) {
         const [a, b, c] = [combination[0], combination[1], combination[2]];
         if (squares[a].textContent === currentPlayer && squares[b].textContent === currentPlayer && squares[c].textContent === currentPlayer) {
-            playAgain(currentPlayer);
             console.log('Winner');
+            return true
         }
-    }
+    } return false
 }
 
+function checkDraw() {
+    for (let i = 0; i < squares.length; i++) {
+        if (squares[i].textContent === '') {
+            return false
+        }
+    } return true
+}
 
-function playAgain(currentPlayer) {
-
-    const button = document.getElementById('playAgain');
-    const modal = document.getElementById('GameOverModal');
-    const winner = document.getElementById('winner')
-
-    winner.textContent = `Voittaja on ${currentPlayer}`;
+function playAgain() {
 
     modal.classList.add('show');
 
